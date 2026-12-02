@@ -1,4 +1,4 @@
-import { App } from 'obsidian';
+import { App, requireApiVersion } from 'obsidian';
 
 export class PluginManager {
 	private app: App;
@@ -61,7 +61,8 @@ export class PluginManager {
 			'zenmode',
 			'cmdr',
 			'simple-focus',
-			'tag-wrangler'
+			// Obsidian 1.16 renames, moves, and nests tags natively.
+			...(requireApiVersion('1.16.0') ? [] : ['tag-wrangler'])
 		];
 
 		// Optional plugins that can be enabled/disabled
