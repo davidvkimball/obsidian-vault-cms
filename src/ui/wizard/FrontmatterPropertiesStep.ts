@@ -538,6 +538,8 @@ export class FrontmatterPropertiesStep extends BaseWizardStep {
 				}
 				if (!titleAdded) {
 					template += `${props.titleProperty}: "{{title}}"\n`;
+					// Marked as written, or step 4 writes it again from the folder's other files whenever the example file has no title of its own.
+					processedProps.add(props.titleProperty);
 				}
 			}
 
