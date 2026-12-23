@@ -1,4 +1,4 @@
-import { App, Setting, setIcon } from 'obsidian';
+import { App, Setting, setIcon, requireApiVersion } from 'obsidian';
 import { BaseWizardStep } from './BaseWizardStep';
 import { WizardState } from '../../types';
 import { PluginManager } from '../../utils/PluginManager';
@@ -52,7 +52,8 @@ export class OptionalPluginsStep extends BaseWizardStep {
 			{ id: 'file-name-history', name: 'File Name History', category: 'nice-to-have', source: 'community' },
 			{ id: 'data-files-editor', name: 'Data Files Editor', category: 'nice-to-have', source: 'brat', repo: 'davidvkimball/obsidian-data-files-editor' },
 			{ id: 'link-as', name: 'Link As', category: 'nice-to-have', source: 'community' },
-			{ id: 'tag-wrangler', name: 'Tag Wrangler', category: 'nice-to-have', source: 'community' },
+			// Obsidian 1.16 renames, moves, and nests tags natively, so Tag Wrangler is only offered on older versions.
+			...(requireApiVersion('1.16.0') ? [] : [{ id: 'tag-wrangler', name: 'Tag Wrangler', category: 'nice-to-have', source: 'community' } as PluginInfo]),
 			{ id: 'vault-nickname', name: 'Vault Nickname', category: 'nice-to-have', source: 'community' },
 			{ id: 'zenmode', name: 'Zen Mode', category: 'nice-to-have', source: 'community' },
 			{ id: 'explorer-focus', name: 'Explorer Focus', category: 'nice-to-have', source: 'community' }
